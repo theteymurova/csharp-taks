@@ -1,0 +1,142 @@
+using System;
+
+namespace Tasks
+{
+    internal class Program
+    {
+        // ================= 1-ci hissə =================
+
+        // 1. n ədədinin 3-ə və 7-ə bölünüb-bölünməməsini tapır
+        static bool IsDivisibleBy3And7(int n)
+        {
+            return n % 3 == 0 && n % 7 == 0;
+        }
+
+        // 2. n və m (n < m) arasındakı tək ədədlərin sayı
+        static int CountOdds(int n, int m)
+        {
+            int count = 0;
+            for (int i = n + 1; i < m; i++)
+            {
+                if (i % 2 != 0) count++;
+            }
+            return count;
+        }
+
+        // 3. n və m (n < m) arasındakı tək ədədlərin cəmi
+        static int SumOdds(int n, int m)
+        {
+            int sum = 0;
+            for (int i = n + 1; i < m; i++)
+            {
+                if (i % 2 != 0) sum += i;
+            }
+            return sum;
+        }
+
+        // 4. n ədədinin sadə və ya mürəkkəb olduğunu tapır
+        static string PrimeOrComposite(int n)
+        {
+            if (n < 2) return "Nə sadə, nə mürəkkəb";
+            for (int i = 2; i * i <= n; i++)
+            {
+                if (n % i == 0) return "Mürəkkəb";
+            }
+            return "Sadə";
+        }
+
+        // 5. Array-in içindəki cüt ədədlərin cəmi
+        static int SumEvens(int[] arr)
+        {
+            int sum = 0;
+            foreach (int x in arr)
+            {
+                if (x % 2 == 0) sum += x;
+            }
+            return sum;
+        }
+
+        // ================= 2-ci hissə =================
+
+        // 6. Ədədi kvadratına yüksəldir (variable-ın özü dəyişir)
+        static void Square(ref int number)
+        {
+            number = number * number;
+        }
+
+        // 7. Array-dəki bütün ədədləri kvadratına yüksəldir
+        static void SquareAll(int[] arr)
+        {
+            for (int i = 0; i < arr.Length; i++)
+            {
+                arr[i] = arr[i] * arr[i];
+            }
+        }
+
+        // 8. String-in içindəki bütün boşluqları silir (variable-ın özü dəyişir)
+        static void RemoveSpaces(ref string text)
+        {
+            string result = "";
+            foreach (char c in text)
+            {
+                if (c != ' ') result += c;
+            }
+            text = result;
+        }
+
+        // 9. Array-ə yeni element əlavə edir (variable-ın özü dəyişir)
+        static void AddElement(ref int[] arr, int value)
+        {
+            int[] newArr = new int[arr.Length + 1];
+            for (int i = 0; i < arr.Length; i++)
+            {
+                newArr[i] = arr[i];
+            }
+            newArr[arr.Length] = value;
+            arr = newArr;
+        }
+
+        // Köməkçi: array-i ekrana çıxarmaq üçün
+        static string ArrayToString(int[] arr)
+        {
+            return "{" + string.Join(",", arr) + "}";
+        }
+
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== 1-ci hissə ===");
+
+            Console.WriteLine("1. 21 -> 3-ə və 7-ə bölünür? " + IsDivisibleBy3And7(21));
+            Console.WriteLine("1. 15 -> 3-ə və 7-ə bölünür? " + IsDivisibleBy3And7(15));
+
+            Console.WriteLine("2. 1 və 10 arasındakı tək ədədlərin sayı: " + CountOdds(1, 10));
+
+            Console.WriteLine("3. 1 və 10 arasındakı tək ədədlərin cəmi: " + SumOdds(1, 10));
+
+            Console.WriteLine("4. 17 -> " + PrimeOrComposite(17));
+            Console.WriteLine("4. 12 -> " + PrimeOrComposite(12));
+
+            int[] numbers = { 1, 2, 3, 4, 5, 6 };
+            Console.WriteLine("5. " + ArrayToString(numbers) + " cüt ədədlərin cəmi: " + SumEvens(numbers));
+
+            Console.WriteLine();
+            Console.WriteLine("=== 2-ci hissə ===");
+
+            int a = 5;
+            Square(ref a);
+            Console.WriteLine("6. a = 5 -> kvadratı: " + a);
+
+            int[] list = { 1, 2, 3, 4 };
+            SquareAll(list);
+            Console.WriteLine("7. {1,2,3,4} -> " + ArrayToString(list));
+
+            string name = " Hikmet  Abbasov ";
+            RemoveSpaces(ref name);
+            Console.WriteLine("8. \" Hikmet  Abbasov \" -> \"" + name + "\"");
+
+            int[] nums = { 1, 5, 7 };
+            AddElement(ref nums, 3);
+            Console.WriteLine("9. {1,5,7} + 3 -> " + ArrayToString(nums));
+        }
+    }
+}
